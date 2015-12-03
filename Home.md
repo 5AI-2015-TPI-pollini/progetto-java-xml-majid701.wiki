@@ -43,18 +43,63 @@ Directory structure:
 │   ├── manifest.mf
 │   ├── src/meteo/
 │   │   ├── gui/
-│   │   │   ├── 
-│   │   │   ├── 
+│   │   │   ├── AbdulWeatherFinder 
+│   │   │   ├── FXMLDocumetnConroller
+│   │   │   ├── ProxyController
 │   │   ├── http/
 │   │   │   ├── Connectable
 │   │   │   ├── Proxy
+│   │   │   ├── IconDownloader
+│   │   │   ├── MyUrlConnection
+│   │   │   ├── XMLDownloader
+│   │   ├── res/
+│   │   │   ├── application.fxml
+│   │   │   ├── proxy.fxml
+│   │   ├── weather/
+│   │   │   ├── Forecast
+│   │   │   ├── WeatherState
+│   │   ├── wunderground/
+│   │   │   ├── Wunderground
+│   │   ├── googlemaps/
+│   │   │   ├── Geocode
+│   │   │   ├── Address
+│   │   │   ├── Coordinate
 │   ├── nbproject/
 ├── README.md
 
 ```
 ### Packages
-* **http**
-  1. _Connectable_: interface to set proxy and test a connection.
-  2. _Proxy_: implements _Connectable_ and stores proxy data.
+* **HTTP:**
 
-* **gui**
+  The http package contains all the classes needed to make http requests. A generic class **MyUrlConnection** makes a get request the specified url creating connection while **XMLDownloader, IconDownloader** extend the previous class downloading the XML file and parsing it with a **DOM PARSER**.
+A proxy class is used to hold information about the proxy and testing a connection.
+
+
+* **GUI:**
+
+  Here are defined the proxy controller and the application controller with a main file that runs the program.
+
+
+* **GOOGLE MAPS:**
+
+  **Geocode** class takes an XML document and extracts content from it using XPath, creating an **Address** object containing the name of the location retrieved and its **Coordinates**.
+
+
+* **RES:**
+
+  Contains the fxml files describing the gui windows of the application.
+
+
+* **WEATHER:**
+
+  **WeatherState** class stores current weather information on a location and also a few days of **Forecast**.
+
+
+* **WUNDERGROUND:**
+
+  **Wunderground** used to extract content with XPath from an XML document previously retrieved through the api service. A weatherstate object is created.
+
+### How it works?
+The user types in a locations name, on another thread an http request is made to the google maps geocoding service retrieving the coordinates of the place. At this moment another http request is made to the wunderground weather api service adding latitude and longitude to the url. Finally the XML document retrieved is extracted showing the weather information to the user.
+
+Proxy server can also be set including authentication if necessary.
